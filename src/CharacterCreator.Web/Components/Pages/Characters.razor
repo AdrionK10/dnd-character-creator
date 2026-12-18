@@ -2,6 +2,7 @@
 @using CharacterCreator.Web.Components.Modular
 @using CharacterCreator.Web.Models
 @inject IHttpClientFactory HttpClientFactory
+@rendermode InteractiveServer
 
 @if (loaded)
 {
@@ -10,6 +11,11 @@
     <h1>Characters</h1>
     <p class="text-secondary">This page calls the API read example. Add create, update, and delete next.</p>
     <CharacterCreatorCard/>
+    
+    @if (deleteError is not null)
+    {
+        <p class="text-danger">@deleteError</p>
+    }
 
     @if (errorMessage is not null)
     {
@@ -31,9 +37,38 @@
                     {
                         <img class="character-thumb" src="@ImageDataUrl.FromBytes(character.CharacterImage)" alt="@character.Name" />
                     }
+                    
+                    <button class="btn btn-sm btn-outline-danger" @onclick="() => pendingDelete = character">Delete</button>
                 </li>
             }
         </ul>
+        @if (pendingDelete is not null)
+        {
+            <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Delete character</h5>
+                            <button type="button" class="btn-close" aria-label="Close" @onclick="CloseDeleteModal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Are you sure you want to delete <strong>@pendingDelete.Name</strong>? This can't be undone.</p>
+                            @if (deleteError is not null)
+                            {
+                                <p class="text-danger mb-0">@deleteError</p>
+                            }
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" @onclick="CloseDeleteModal">Cancel</button>
+                            <button type="button" class="btn btn-danger" @onclick="ConfirmDelete" disabled="@isDeleting">
+                                @(isDeleting ? "Deleting…" : "Delete")
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop fade show"></div>
+        }
     }
 }
 
@@ -41,6 +76,11 @@
     private List<DisplayCharacter> _displayCharacters = new List<DisplayCharacter>();
     private bool loaded = false;
     private string? errorMessage;
+    
+    private DisplayCharacter? pendingDelete;
+    private string? deleteError;
+    private bool isDeleting;
+
 
     protected override async Task OnInitializedAsync()
     {
@@ -103,5 +143,42 @@
         public CharacterClass CharacterClass { get; set; } = new();
         public Background Background { get; set; } = new();
         public byte[] CharacterImage { get; set; } = [];
+    }
+    
+    private void CloseDeleteModal()
+    {
+        pendingDelete = null;
+        deleteError = null;
+    }
+
+    private async Task ConfirmDelete()
+    {
+        if (pendingDelete is null) return;
+
+        isDeleting = true;
+        deleteError = null;
+        try
+        {
+            var client = HttpClientFactory.CreateClient("Api");
+            var response = await client.DeleteAsync($"api/characters/{pendingDelete.Id}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                _displayCharacters.Remove(pendingDelete);
+                pendingDelete = null;
+            }
+            else
+            {
+                deleteError = "Couldn't delete that character.";
+            }
+        }
+        catch (HttpRequestException)
+        {
+            deleteError = "Could not reach the API.";
+        }
+        finally
+        {
+            isDeleting = false;
+        }
     }
 }

@@ -43,7 +43,7 @@ public class CharactersController(ICharacterService characterService) : Controll
     [HttpDelete("{id:int}")]
     public async Task<ActionResult<bool>> DeleteAsync(int id)
     {
-        var result = await characterService.DeleteAsync(id);
-        return Ok(result);
+        var deleted = await characterService.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
     }
 }
