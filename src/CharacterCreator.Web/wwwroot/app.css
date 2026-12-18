@@ -1,3 +1,19 @@
+/* --- ROYAL COLOR PALETTE --- */
+:root {
+    --bg-velvet: #0b0c10; /* A very deep, rich, dark night blue/black */
+    --panel-bg: rgba(22, 24, 33, 0.85);
+
+    /* Gold Gradient Colors */
+    --gold-light: #fcf6ba;
+    --gold-mid: #bf953f;
+    --gold-dark: #aa771c;
+
+    /* Silver Gradient Colors */
+    --silver-light: #ffffff;
+    --silver-mid: #c0c0c0;
+    --silver-dark: #707070;
+}
+
 h1:focus {
     outline: none;
 }
@@ -20,4 +36,174 @@ h1:focus {
     height: 64px;
     object-fit: cover;
     margin-top: 0.35rem;
+}
+
+.pretty{
+    background-color: pink;
+    color: purple;
+}
+
+.blue-link{
+    color: #8bb9fe;
+}
+
+.center-text {
+    text-align: center;
+}
+
+/* The magic trick for Gold Text */
+.gold-text {
+    background: linear-gradient(to right, var(--gold-dark), var(--gold-light), var(--gold-mid), var(--gold-light));
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 6s linear infinite;
+}
+
+/* The magic trick for Silver Text */
+.silver-text {
+    background: linear-gradient(to right, var(--silver-dark), var(--silver-light), var(--silver-mid), var(--silver-light));
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 6s linear infinite reverse;
+}
+
+/* --- LAYOUT --- */
+.manor-gates {
+    max-width: 900px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* --- SHIMMERING BORDERS (MODERN TRICK) --- */
+.shimmer-border {
+    position: relative;
+    padding: 3px; /* Thickness of the gold/silver frame */
+    border-radius: 12px;
+    background: linear-gradient(45deg, var(--gold-dark), var(--gold-light), var(--gold-mid), var(--gold-light), var(--gold-dark));
+    background-size: 300% 300%;
+    animation: borderShimmer 8s ease infinite;
+    box-shadow: 0 15px 35px rgba(191, 149, 63, 0.15);
+}
+
+.shimmer-border.silver {
+    background: linear-gradient(45deg, var(--silver-dark), var(--silver-light), var(--silver-mid), var(--silver-light), var(--silver-dark));
+    background-size: 300% 300%;
+    box-shadow: 0 15px 35px rgba(192, 192, 192, 0.1);
+}
+
+.inner-panel {
+    background-color: var(--panel-bg);
+    border-radius: 9px;
+    padding: 40px;
+    height: 100%;
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+}
+
+/* --- PROFILE SECTION --- */
+.profile-pic-container {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%; /* Makes the frame a circle */
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--bg-velvet); /* Creates a dark ring inside the gold */
+}
+
+/* --- ORNATE DIVIDERS --- */
+.divider {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 1.5rem;
+    color: var(--gold-mid);
+    opacity: 0.7;
+}
+
+/* --- METALLIC BUTTONS --- */
+.royal-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: var(--gold-light);
+    border: 1px solid var(--gold-mid);
+    padding: 12px 20px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    background: rgba(191, 149, 63, 0.05);
+}
+
+.royal-btn:hover {
+    background: var(--gold-mid);
+    color: var(--bg-velvet);
+    box-shadow: 0 0 15px rgba(191, 149, 63, 0.4);
+}
+
+.royal-btn.silver-btn {
+    color: var(--silver-light);
+    border: 1px solid var(--silver-mid);
+    background: rgba(192, 192, 192, 0.05);
+}
+
+.royal-btn.silver-btn:hover {
+    background: var(--silver-mid);
+    color: var(--bg-velvet);
+    box-shadow: 0 0 15px rgba(192, 192, 192, 0.4);
+}
+
+body {
+    background-color: var(--bg-velvet);
+    /* A subtle radial glow in the center of the background */
+    background-image: radial-gradient(circle at center, #1a1c29 0%, var(--bg-velvet) 100%);
+    color: #e0e0e0;
+    font-family: 'Lora', 'Georgia', serif;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+body {
+    background-color: var(--bg-velvet);
+    /* A subtle radial glow in the center of the background */
+    background-image: radial-gradient(circle at center, #1a1c29 0%, var(--bg-velvet) 100%);
+    color: #e0e0e0;
+    font-family: 'Lora', 'Georgia', serif;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* --- RESET --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- TYPOGRAPHY & METALLIC TEXT --- */
+h1, h2, h3 {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
 }

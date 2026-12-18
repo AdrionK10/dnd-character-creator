@@ -4,29 +4,30 @@
 
 <PageTitle>Setup</PageTitle>
 
-<h1 class="mb-3">Setup</h1>
-<p class="text-secondary">
-    Load popular D&amp;D species, classes, and backgrounds into the database.
-    Running this more than once skips names that already exist.
-</p>
-
-<div class="card mb-4">
+<header style="text-align: center; margin-bottom: 40px;">
+    <h1 class="gold-text" style="font-size: 3.5rem; margin-bottom: 0;">Setup</h1>
+    <p class="silver-text" style="font-family: 'Cinzel', serif; font-size: 1.2rem; letter-spacing: 4px;">Load popular D&amp;D species, classes, and backgrounds into the database. Running this more than once skips names that already exist.</p>
+</header>
+<div class="shimmer-border">
     <div class="card-body">
-        <button class="btn btn-primary" type="button" disabled="@_busy" @onclick="SeedAsync">
+        <div class="inner-panel" style="text-align: center; padding: 30px 20px;">
+            <button class="btn btn-primary" type="button" disabled="@_busy" @onclick="SeedAsync">
             @(_busy ? "Populating..." : "Populate popular D&D data")
         </button>
-        @if (_status is not null)
+            @if (_status is not null)
         {
             <p class="mt-3 mb-0 text-success">@_status</p>
         }
-        @if (_error is not null)
+            @if (_error is not null)
         {
             <p class="mt-3 mb-0 text-danger">@_error</p>
         }
+        </div>
     </div>
 </div>
 
-@if (_species is not null)
+
+@if (_species is not null && _classes is not null && _backgrounds is not null)
 {
     <div class="row g-4">
         <div class="col-md-4">
@@ -72,9 +73,9 @@
     private bool _busy;
     private string? _status;
     private string? _error;
-    private List<NamedItem> _species = [];
-    private List<NamedItem> _classes = [];
-    private List<NamedItem> _backgrounds = [];
+    private List<NamedItem>? _species = [];
+    private List<NamedItem>? _classes = [];
+    private List<NamedItem>? _backgrounds = [];
 
     protected override async Task OnInitializedAsync() => await LoadAsync();
 
